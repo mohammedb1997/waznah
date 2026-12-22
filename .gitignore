@@ -1,0 +1,4 @@
+# سجلات تشغيل scripts/start-db.ps1
+.run/
+# ملفات wrangler المحلية
+cloudflare-worker/.wrangler/

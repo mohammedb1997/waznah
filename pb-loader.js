@@ -6,9 +6,9 @@
 (function () {
   'use strict';
 
-  // غيّر هذا الرابط لو انتقلت لدومين ثابت لاحقاً بدل ngrok المجاني
-  // (روابط ngrok المجانية مؤقتة وتتغيّر كل ما تعيد تشغيل النفق).
-  var POCKETBASE_BASE_URL = 'https://armful-gumming-germless.ngrok-free.dev';
+  // القراءة تمر عبر مسار /public في Worker (عنوان ثابت)، والـ Worker
+  // يوصلها لـ PocketBase عبر النفق (PB_URL) — شغّل scripts/start-db.ps1.
+  var POCKETBASE_BASE_URL = 'https://waznah-admin-bff.waznah.workers.dev/public';
   var FETCH_TIMEOUT_MS = 6000;
 
   function withTimeout(promise, ms) {
