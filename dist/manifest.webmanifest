@@ -1,0 +1,26 @@
+{
+  "name": "وزنة — حاسبة وزنيات الشاهي الخليجي",
+  "short_name": "وزنة",
+  "description": "احسب وزنية الشاهي والسكر بالغرام لأكثر من 250 صنفاً عبر 3 أنظمة قياس.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#17110B",
+  "theme_color": "#17110B",
+  "categories": ["food", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "الحاسبة", "url": "./#calc" },
+    { "name": "دليل الدرجات", "url": "./#grades" }
+  ]
+}
