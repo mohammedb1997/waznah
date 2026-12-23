@@ -63,7 +63,7 @@ a{ color: var(--honey); }
 .topbar .desktop-nav a:hover{ color: var(--honey); }
 
 /* ---------- hero ---------- */
-.hero{ padding: 74px 0 40px; position:relative; }
+.hero{ padding-block: 74px 40px; position:relative; }
 .hero-grid{ display:grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items:center; }
 .eyebrow{
   display:inline-flex; align-items:center; gap:8px;
@@ -118,7 +118,7 @@ h1.display em{ font-style:normal; color: var(--amber); }
 }
 
 /* ---------- why-three strip ---------- */
-.why{ padding: 26px 0 6px; }
+.why{ padding-block: 26px 6px; }
 .why-card{
   display:grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
   background: var(--line); border:1px solid var(--line); border-radius: 14px; overflow:hidden;
@@ -129,7 +129,7 @@ h1.display em{ font-style:normal; color: var(--amber); }
 .why-cell p{ font-size: 13.5px; color: var(--muted); margin:0; }
 
 /* ---------- calculator section ---------- */
-.calc-section{ padding: 56px 0 90px; }
+.calc-section{ padding-block: 56px 90px; }
 .section-head{ margin-bottom: 26px; }
 .section-head .eyebrow{ margin-bottom: 14px; }
 .section-head h2{ font-family: var(--display); font-weight:400; font-size: clamp(28px,3.4vw,38px); margin:0 0 8px; }
@@ -244,7 +244,7 @@ input[type=range]::-webkit-slider-thumb{
 .grade-chip{ display:inline-block; font-family: var(--mono); font-size:12px; background: rgba(232,169,76,.15); color:var(--honey); padding:3px 10px; border-radius:6px; margin-bottom:8px; }
 
 /* tips strip */
-.tips{ padding: 10px 0 70px; }
+.tips{ padding-block: 10px 70px; }
 .tips-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .tip{ background: var(--surface); border:1px solid var(--line); border-radius: 14px; padding: 18px; }
 .tip .n{ font-family: var(--mono); font-size:11px; color: var(--amber); }
@@ -362,7 +362,7 @@ footer .src-list{ font-size:11.5px; color: var(--muted); }
 }
 
 /* ---------- grades glossary ---------- */
-.grades-section{ padding: 20px 0 30px; }
+.grades-section{ padding-block: 20px 30px; }
 .grades-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
 .grade-card{
   background: var(--surface); border:1px solid var(--line); border-radius: 16px; padding: 20px;
@@ -384,4 +384,122 @@ footer .src-list{ font-size:11.5px; color: var(--muted); }
 
 @media (max-width: 880px){
   .grades-grid{ grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   كل المنصات: الجوال، التابلت، الكمبيوتر، والتطبيق المثبّت (PWA)
+===================================================================== */
+
+/* حواف الشاشة في الأجهزة ذات النتوء (آيفون) والتطبيق المثبّت */
+.topbar .wrap{ padding-inline: max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-left)); }
+.topbar{ padding-top: env(safe-area-inset-top); }
+footer{ padding-bottom: calc(50px + env(safe-area-inset-bottom)); }
+input[type=range]::-moz-range-thumb{
+  width:18px; height:18px; border-radius:50%; background: var(--honey); border: 3px solid var(--ink); cursor:pointer;
+}
+html{ -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a, input{ -webkit-tap-highlight-color: transparent; }
+
+/* زر تثبيت التطبيق — يظهر فقط لما يكون التثبيت متاح */
+.install-btn{
+  display:none; align-items:center; gap:6px;
+  background: rgba(193,120,23,.14); border:1px solid rgba(193,120,23,.45); color: var(--honey);
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight:700; cursor:pointer;
+  margin-inline-start: 22px;
+}
+@media (max-width: 880px){
+  .install-btn{ margin-inline-start: auto; margin-inline-end: 10px; }
+}
+.install-btn.show{ display:inline-flex; }
+.install-btn:hover{ background: rgba(193,120,23,.25); }
+.ios-install-tip{
+  position: fixed; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
+  display:none; align-items:center; gap:12px;
+  background: var(--surface-2); border:1px solid var(--honey); border-radius: 14px;
+  padding: 12px 14px; font-size: 13px; color: var(--foam); box-shadow: 0 16px 40px -12px rgba(0,0,0,.7);
+}
+.ios-install-tip.show{ display:flex; }
+.ios-install-tip p{ margin:0; flex:1; line-height:1.7; }
+.ios-install-tip button{
+  background: transparent; border:1px solid var(--line); color: var(--muted); border-radius: 8px;
+  min-width: 44px; min-height: 44px; cursor:pointer; font-size: 16px;
+}
+
+/* شاشات اللمس: أهداف لمس لا تقل عن 44px تقريباً */
+@media (pointer: coarse){
+  .chip, .toggle-group button, .tab-btn, .icon-btn{ min-height: 44px; }
+  .suggest-chip, .fav-chip, .hint-link{ min-height: 36px; padding-block: 7px; }
+  .step-btn{ width: 40px; height: 40px; font-size: 20px; }
+  .num-input.stepper input{ width: 56px; }
+  input[type=range]{ height: 8px; }
+  input[type=range]::-webkit-slider-thumb{ width: 26px; height: 26px; margin-top: -9px; }
+  input[type=range]::-moz-range-thumb{ width: 26px; height: 26px; }
+  .search-select .opt{ padding-block: 13px; }
+  .mobile-nav-toggle{ width: 44px; height: 44px; }
+  footer a{ display:inline-block; padding-block: 10px; }
+  /* منع التكبير التلقائي في سفاري عند الضغط على حقل */
+  .search-select input[type=text], .num-input input{ font-size: 16px; }
+}
+
+/* تابلت عمودي وجوال كبير */
+@media (max-width: 880px){
+  .hero{ padding-block: 40px 28px; }
+  .hero-grid{ gap: 28px; }
+  .calc-section{ padding-block: 40px 60px; }
+}
+
+/* جوال */
+@media (max-width: 600px){
+  .wrap{ padding-inline: 16px; }
+  .topbar .wrap{ height: 58px; padding-inline: max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-left)); }
+  .mobile-nav a{ padding-inline: 16px; }
+
+  /* النص أولاً، والكأس أصغر بجانبه بدل ما يغطي أول شاشة */
+  .glass-stage{ order: 0; flex-direction: row; justify-content:center; gap: 14px; }
+  .glass-shell{ width: 92px; }
+  .glass-caption{ text-align: start; max-width: 22ch; }
+  h1.display{ font-size: clamp(30px, 8.6vw, 40px); }
+  .hero p.sub{ font-size: 16px; margin-bottom: 22px; }
+  .hero-cta .btn{ flex: 1 1 auto; justify-content:center; }
+  .stats-row{ gap: 18px; margin-top: 26px; justify-content: space-between; }
+  .stat b{ font-size: 22px; }
+
+  .tabs{ flex-direction: column; gap: 8px; margin-block: 20px; }
+  .tab-btn{ width: 100%; }
+  .card, .result-card{ padding: 18px; border-radius: 16px; }
+  .toggle-group button{ flex: 1 1 auto; }
+  .amount-row .chip{ flex: 1 1 0; text-align:center; }
+  .num-input{ margin-inline-start: 0; width: 100%; justify-content: space-between; }
+  .num-input.stepper input{ flex: 1; }
+  .result-row.primary .r-value{ font-size: 26px; }
+  .result-actions .icon-btn{ flex: 1 1 40%; }
+  .tips-grid{ grid-template-columns: 1fr; }
+  .why-cell{ padding: 16px 18px; }
+  .grade-meta{ grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .install-btn{ padding: 8px 12px; font-size: 12.5px; }
+}
+
+/* شاشات صغيرة جداً */
+@media (max-width: 360px){
+  .stats-row{ gap: 10px; }
+  .stat span{ font-size: 11px; }
+  .glass-shell{ width: 76px; }
+}
+
+/* شاشات الكمبيوتر الكبيرة */
+@media (min-width: 1440px){
+  .wrap{ max-width: 1240px; }
+}
+
+/* وضع أفقي في الجوال (ارتفاع قليل) */
+@media (max-height: 500px) and (orientation: landscape){
+  .topbar{ position: static; }
+  .result-card{ position: static; }
+  .hero{ padding-block: 24px; }
+}
+
+/* داخل التطبيق المثبّت */
+@media (display-mode: standalone){
+  .install-btn{ display: none !important; }
+  .skip-link{ display:none; }
 }

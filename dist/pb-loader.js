@@ -202,13 +202,48 @@
     el.className = isError ? 'data-banner data-banner-error' : 'data-banner data-banner-live';
   }
 
+  // آخر بيانات حية تنحفظ في الجهاز، عشان التطبيق يشتغل بدون نت بأحدث ما شافه
+  var LAST_DATA_KEY = 'waznah_last_live_data_v1';
+
+  function saveLastLive(data) {
+    try {
+      localStorage.setItem(LAST_DATA_KEY, JSON.stringify({ savedAt: Date.now(), data: data }));
+    } catch (e) { /* مساحة ممتلئة أو تصفح خاص: نكمل بدون حفظ */ }
+  }
+
+  function readLastLive() {
+    try {
+      var raw = localStorage.getItem(LAST_DATA_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.data || !parsed.data.moka) return null;
+      return parsed;
+    } catch (e) { return null; }
+  }
+
+  function formatSavedAt(ts) {
+    try {
+      return new Date(ts).toLocaleString('ar-SA', { dateStyle: 'medium', timeStyle: 'short' });
+    } catch (e) { return new Date(ts).toLocaleString(); }
+  }
+
   loadFromPocketBase()
     .then(function (data) {
       window.TEA_DATA = data;
+      saveLastLive(data);
       showBanner('🟢 متصل مباشرة بقاعدة بيانات PocketBase — أي تحديث هناك ينعكس هنا فوراً.', false);
       bootApp();
     })
     .catch(function (err) {
+      var last = readLastLive();
+      if (last) {
+        console.warn('تعذّر الاتصال بـ PocketBase، نعرض آخر بيانات محفوظة بالجهاز:', err.message);
+        last.data.source = 'cached';
+        window.TEA_DATA = last.data;
+        showBanner('🟡 ما فيه اتصال بقاعدة البيانات — يعرض آخر بيانات محفوظة بجهازك (' + formatSavedAt(last.savedAt) + ').', true);
+        bootApp();
+        return;
+      }
       console.warn('تعذّر الاتصال بـ PocketBase، رجعنا للنسخة الثابتة:', err.message);
       loadStaticFallback()
         .then(function () {
